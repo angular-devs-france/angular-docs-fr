@@ -113,19 +113,20 @@ export class RegistrationComponent {
 A field is considered "empty" when its value is one of the following, and non-empty for every other
 value — including `0` and the empty array `[]`:
 
-| Condition                | Example     |
-| ------------------------ | ----------- |
-| Value is `null`          | `null`      |
-| Value is `undefined`     | `undefined` |
-| Value is an empty string | `''`        |
-| Value is `false`         | `false`     |
-| Value is `NaN`           | `NaN`       |
+| Condition                | Example                        |
+| ------------------------ | ------------------------------ |
+| Value is `null`          | `null`                         |
+| Value is `undefined`     | `undefined`                    |
+| Value is an empty string | `''`                           |
+| Value is `false`         | `false`                        |
+| Value is non-finite      | `NaN`, `Infinity`, `-Infinity` |
 
 The last two are worth calling out:
 
 - `false` is empty to follow the native semantics of `required` on `<input type="checkbox">`, where
   an unchecked box fails validation.
-- `NaN` is empty because it is usually the result of a parsing error, and is not a valid number.
+- Non-finite numbers (`NaN`, `Infinity`, `-Infinity`) are empty because they are not valid numbers
+  in form controls and clear native numeric controls.
 
 For conditional requirements, use the `when` option:
 
@@ -772,7 +773,7 @@ The `valid()` signal returns `false` while validation is pending, even if there 
 
 ## Integration with schema validation libraries
 
-Signal Forms have built-in support for libraries that conform to [Standard Schema](https://standardschema.dev/) like [Zod](https://zod.dev/) or [Valibot](https://valibot.dev/). The integration is provided via the `validateStandardSchema` function. This allows you to use existing schemas while maintaining Signal Forms' reactive validation benefits.
+Signal Forms has built-in support for libraries that conform to [Standard Schema](https://standardschema.dev/) like [Zod](https://zod.dev/) or [Valibot](https://valibot.dev/). The integration is provided via the `validateStandardSchema` function. This allows you to use existing schemas while maintaining Signal Forms' reactive validation benefits.
 
 ```ts
 import {form, validateStandardSchema} from '@angular/forms/signals';
